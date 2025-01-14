@@ -23,7 +23,7 @@ const AllProducts = () => {
 
   return (
     <div className="container">
-      <h2 className="text-2xl font-semibold text-[#464242] pb-10">
+      <h2 className="text-2xl font-semibold text-[#464242] pb-10 ps-5 lg:ps-0">
         All Products
       </h2>
 
