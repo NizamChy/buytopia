@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BuyTopia
 
-## Getting Started
+[![CI](https://github.com/NizamChy/buytopia/actions/workflows/ci.yml/badge.svg)](https://github.com/NizamChy/buytopia/actions/workflows/ci.yml)
 
-First, run the development server:
+A small shop for home health products in Bangladesh. Customers fill an order slip on the site and send it on WhatsApp.
+
+**[Live site](https://buytopia.netlify.app)**
+
+## Features
+
+- Ten products in three groups, each with its own page.
+- An order slip that is kept in the browser and shared between tabs.
+- One button writes the whole order, with name and delivery address, into WhatsApp.
+- Works on phones and with a keyboard.
+
+## Tech stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, Vitest, ESLint and Prettier. Hosted on Netlify. There is no server or database.
+
+## Getting started
+
+You need Node.js 22.
 
 ```bash
+git clone https://github.com/NizamChy/buytopia.git
+cd buytopia
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. No configuration is needed.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Changing the shop
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Products and prices:** `src/lib/products.ts`. Add `price: 1200` to a product to show its price in taka. Without a price, the site says "Price on WhatsApp".
+- **WhatsApp number and Facebook page:** `src/lib/shop.ts`.
 
-## Learn More
+## Checks
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+```
